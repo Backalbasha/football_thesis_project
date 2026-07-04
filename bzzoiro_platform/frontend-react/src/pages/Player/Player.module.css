@@ -1,0 +1,258 @@
+.page { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+/* ── Profile Header ─────────────────────────────────────── */
+.profileHeader {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+.profileHeader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 0% 50%, var(--accent-glow) 0%, transparent 60%);
+  pointer-events: none;
+}
+.profileAvatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-glow-strong), var(--bg-secondary));
+  border: 2px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 1;
+}
+.avatarPos {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+.profileInfo { position: relative; z-index: 1; flex: 1; min-width: 200px; }
+.profileName { font-size: 1.7rem; font-weight: 800; margin-bottom: 8px; }
+.profileMeta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--text-muted); }
+
+.metaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 10px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.metaLink:hover { border-color: var(--accent); color: var(--accent); }
+
+.positionBadge {
+  background: var(--accent-glow);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+.marketValue {
+  background: hsla(45, 96%, 53%, 0.12);
+  border: 1px solid hsl(45, 96%, 53%);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: hsl(45, 96%, 53%);
+}
+
+/* ── Radar + Attribute pills ──────────────────────────────── */
+.radarWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+}
+.noRatingPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 12px 16px;
+  opacity: 0.6;
+}
+.attributes {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  z-index: 1;
+}
+.attrPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+}
+.attrBar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.attrBar::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: var(--fill, 0%);
+  background: var(--col, var(--accent));
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+.attrKey { font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; width: 28px; }
+.attrVal { font-weight: 800; min-width: 22px; text-align: right; }
+
+/* ── Body layout ─────────────────────────────────────────── */
+.body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.careerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.careerRow:last-child { border-bottom: none; }
+.careerLabel { color: var(--text-muted); font-size: 0.82rem; }
+.careerVal { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
+
+.ntCard { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.ntCard:last-child { border-bottom: none; }
+.ntName { font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.ntStats { display: flex; gap: 14px; font-size: 0.82rem; color: var(--text-secondary); flex-wrap: wrap; }
+.ntDebut { color: var(--text-muted); font-size: 0.75rem; width: 100%; }
+
+/* ── Performance Table ──────────────────────────────────── */
+.perfTable { width: 100%; border-collapse: collapse; font-size: 0.82rem; white-space: nowrap; }
+.perfTable th { padding: 8px 10px; text-align: center; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); border-bottom: 1px solid var(--border); background: hsla(224,18%,9%,0.5); }
+.perfTable th:first-child, .perfTable th:nth-child(2) { text-align: left; }
+.perfTable td { padding: 8px 10px; border-bottom: 1px solid hsla(224,15%,20%,0.5); color: var(--text-secondary); text-align: center; }
+.perfTable td:first-child, .perfTable td:nth-child(2) { text-align: left; }
+.perfTable tr:hover td { background: var(--bg-hover); cursor: pointer; }
+
+.dateCell { font-size: 0.76rem; color: var(--text-muted); }
+.matchCell { display: flex; align-items: center; gap: 8px; }
+.teamLink { color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; }
+.teamLink:hover { color: var(--accent); }
+.score { color: var(--text-muted); font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+.seasonCell { font-weight: 700; color: var(--accent); font-size: 0.8rem; }
+
+/* ── Transfer Timeline ───────────────────────────────────── */
+.transferTimeline {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px 20px 40px;
+  position: relative;
+}
+.transferTimeline::before {
+  content: '';
+  position: absolute;
+  top: 10px; bottom: 10px; left: 24px;
+  width: 2px;
+  background: var(--border-light);
+}
+.transferItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--border);
+  transition: var(--transition);
+}
+.transferItem::before {
+  content: '';
+  position: absolute;
+  left: -21px; top: 50%;
+  transform: translateY(-50%);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-card);
+  z-index: 2;
+  box-shadow: 0 0 0 2px var(--accent-glow-strong);
+}
+.transferItem:last-child { border-bottom: none; }
+.transferItem:hover { padding-left: 8px; }
+
+.transferDate { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; width: 80px; flex-shrink: 0; }
+.transferFlow { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; flex: 1; }
+.transferClub { font-weight: 600; color: var(--text-primary); }
+.transferClubTo { color: var(--accent); }
+.unknownClub { color: var(--text-muted); }
+.transferArrow { color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0; }
+.transferMeta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.transferFeeLabel { font-size: 0.78rem; color: var(--text-secondary); font-weight: 600; }
+
+.transferTypeBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.transferPermanent { background: hsla(217,91%,60%,0.15); color: var(--accent); border: 1px solid var(--accent); }
+.transferLoan      { background: var(--purple-glow); color: var(--purple); border: 1px solid var(--purple); }
+.transferFree      { background: hsla(215,16%,44%,0.15); color: var(--text-muted); border: 1px solid var(--border-light); }
+
+/* ── National Team cards ─────────────────────────────────── */
+.nationalList { display: flex; flex-direction: column; gap: 0; }
+.nationalCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.nationalCard:last-child { border-bottom: none; }
+.nationalCard:hover { background: var(--bg-hover); }
+.nationalFlag { font-size: 2rem; }
+.nationalInfo { flex: 1; }
+.nationalName { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+.nationalDebut { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+.nationalStats { display: flex; gap: 24px; }
+.nationalStat { text-align: center; }
+.nationalStatVal { display: block; font-size: 1.5rem; font-weight: 800; color: var(--text-primary); }
+.nationalStatLbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+@media (max-width: 800px) {
+  .body { grid-template-columns: 1fr; }
+  .sidebar { order: 2; }
+  .transferItem { grid-template-columns: 1fr; gap: 6px; }
+  .attributes { flex-direction: row; flex-wrap: wrap; min-width: unset; }
+}

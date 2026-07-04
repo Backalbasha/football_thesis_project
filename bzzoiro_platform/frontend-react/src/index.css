@@ -1,0 +1,85 @@
+/* =========================================================
+   FootballHub – Global CSS Variables & Reset
+   Imported once in main.jsx — used across all CSS Modules
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg-primary:    hsl(224, 20%, 7%);
+  --bg-secondary:  hsl(224, 18%, 10%);
+  --bg-card:       hsl(224, 16%, 12%);
+  --bg-hover:      hsl(224, 16%, 16%);
+  --bg-input:      hsl(224, 14%, 14%);
+  --border:        hsl(224, 15%, 20%);
+  --border-light:  hsl(224, 12%, 26%);
+
+  --accent:        hsl(217, 91%, 60%);
+  --accent-hover:  hsl(217, 91%, 68%);
+  --accent-glow:   hsla(217, 91%, 60%, 0.15);
+  --accent-glow-strong: hsla(217, 91%, 60%, 0.30);
+
+  --green:         hsl(142, 71%, 45%);
+  --green-glow:    hsla(142, 71%, 45%, 0.15);
+  --red:           hsl(0, 84%, 60%);
+  --red-glow:      hsla(0, 84%, 60%, 0.15);
+  --yellow:        hsl(45, 96%, 53%);
+  --orange:        hsl(25, 95%, 53%);
+  --purple:        hsl(258, 90%, 66%);
+  --purple-glow:   hsla(258, 90%, 66%, 0.15);
+
+  --text-primary:  hsl(210, 40%, 96%);
+  --text-secondary:hsl(215, 20%, 65%);
+  --text-muted:    hsl(215, 16%, 44%);
+
+  --ucl-color:  hsl(217, 91%, 60%);
+  --uel-color:  hsl(258, 90%, 66%);
+  --uecl-color: hsl(165, 80%, 40%);
+  --rel-color:  hsl(0, 84%, 60%);
+
+  --radius:    6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --shadow:    0 4px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.6);
+  --transition:all 0.18s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Animations available globally */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+@keyframes liveRing {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

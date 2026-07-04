@@ -1,0 +1,132 @@
+.bracketContainer {
+  display: flex;
+  justify-content: flex-start;
+  overflow-x: auto;
+  padding: 2rem 0;
+  width: 100%;
+}
+
+.bracketScroll {
+  display: flex;
+  gap: 3rem;
+  margin: 0 auto;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  min-width: 200px;
+}
+
+.columnTitle {
+  font-size: 0.9rem;
+  color: hsl(224, 20%, 60%);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.matchupsWrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+  gap: 1rem;
+}
+
+.matchupWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.matchupCard {
+  background: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid hsl(224, 16%, 16%);
+  width: 200px;
+  transition: transform 0.2s ease;
+  z-index: 2;
+}
+
+.matchupCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.suffixRow {
+  display: flex;
+  justify-content: center;
+  padding: 3px 0 4px;
+  background: hsl(224, 16%, 10%);
+  border-top: 1px solid hsl(224, 16%, 16%);
+}
+
+.suffixBadge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: white;
+  background: hsl(217, 70%, 45%);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.teamRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid hsl(224, 16%, 16%);
+}
+
+.teamRow:last-child {
+  border-bottom: none;
+}
+
+.winner {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.teamName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+
+.score {
+  font-variant-numeric: tabular-nums;
+}
+
+.matchupEmpty {
+  width: 200px;
+  height: 70px;
+  background: hsl(224, 16%, 10%);
+  border: 1px dashed hsl(224, 16%, 20%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(224, 20%, 40%);
+  font-size: 0.9rem;
+}
+
+.empty {
+  text-align: center;
+  padding: 3rem;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+

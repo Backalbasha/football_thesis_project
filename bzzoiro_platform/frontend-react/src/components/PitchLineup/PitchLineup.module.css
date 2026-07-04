@@ -1,0 +1,212 @@
+.pitchWrap {
+  padding: 16px 0;
+}
+
+.formationLabels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.fmtLabel em {
+  color: var(--accent);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* The pitch itself */
+.pitch {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  aspect-ratio: 0.65;
+  background: linear-gradient(180deg,
+    #2d7a3a 0%,
+    #329140 8.33%,
+    #2d7a3a 8.33%,
+    #2d7a3a 16.67%,
+    #329140 16.67%,
+    #329140 25%,
+    #2d7a3a 25%,
+    #2d7a3a 33.33%,
+    #329140 33.33%,
+    #329140 41.67%,
+    #2d7a3a 41.67%,
+    #2d7a3a 50%,
+    #329140 50%,
+    #329140 58.33%,
+    #2d7a3a 58.33%,
+    #2d7a3a 66.67%,
+    #329140 66.67%,
+    #329140 75%,
+    #2d7a3a 75%,
+    #2d7a3a 83.33%,
+    #329140 83.33%,
+    #329140 91.67%,
+    #2d7a3a 91.67%,
+    #2d7a3a 100%
+  );
+  border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Field markings (absolute overlay) */
+.markings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.centerLine {
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.4);
+}
+
+.centerCircle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 17%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+}
+
+.penaltyTop {
+  position: absolute;
+  top: 0;
+  left: 17%;
+  right: 17%;
+  height: 16%;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-top: none;
+}
+
+.penaltyBottom {
+  position: absolute;
+  bottom: 0;
+  left: 17%;
+  right: 17%;
+  height: 16%;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-bottom: none;
+}
+
+.goalTop {
+  position: absolute;
+  top: 0;
+  left: 35%;
+  right: 35%;
+  height: 5%;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-top: none;
+}
+
+.goalBottom {
+  position: absolute;
+  bottom: 0;
+  left: 35%;
+  right: 35%;
+  height: 5%;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-bottom: none;
+}
+
+/* Two halves */
+.half {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  z-index: 2;
+  padding: 6px 4px;
+}
+
+/* Formation rows */
+.formationRows {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  justify-content: space-around;
+}
+
+.formationRow {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex: 1;
+}
+
+/* Player dot */
+.playerDot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: default;
+  min-width: 44px;
+}
+
+.jersey {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: hsl(217, 80%, 50%);
+  border: 2px solid rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  transition: transform 0.15s;
+}
+
+.jersey:hover {
+  transform: scale(1.15);
+}
+
+.jerseyAway {
+  background: hsl(0, 70%, 50%);
+}
+
+.jerseyNum {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+}
+
+.playerName {
+  font-size: 0.55rem;
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  text-align: center;
+  max-width: 48px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-decoration: none;
+}
+
+.playerName:hover {
+  text-decoration: underline;
+  color: hsl(50, 100%, 80%);
+}
+
+@media (max-width: 500px) {
+  .pitch { max-width: 100%; }
+  .jersey { width: 24px; height: 24px; }
+  .jerseyNum { font-size: 0.55rem; }
+  .playerName { font-size: 0.5rem; max-width: 38px; }
+}

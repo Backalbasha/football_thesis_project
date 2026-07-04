@@ -1,0 +1,117 @@
+.wrap {
+  padding: 0;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 20px 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-secondary);
+}
+
+.xgHint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  padding: 0 12px 4px;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 340px;
+  font-size: 0.72rem;
+}
+
+.cornerCell {
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  position: relative;
+  min-width: 68px;
+  font-weight: 500;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.axisLabelH {
+  display: block;
+  color: var(--accent);
+  font-size: 0.65rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.axisLabelA {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.colHeader {
+  text-align: center;
+  padding: 5px 6px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.72rem;
+  min-width: 46px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rowHeader {
+  text-align: center;
+  padding: 5px 8px;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.72rem;
+  border-right: 1px solid var(--border);
+}
+
+.cell {
+  text-align: center;
+  padding: 7px 4px;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.70rem;
+  border: 1px solid hsl(224, 16%, 16%);
+  transition: background 0.15s;
+  cursor: default;
+  white-space: nowrap;
+  border-radius: 3px;
+}
+
+.cell:hover {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  z-index: 1;
+  position: relative;
+}
+
+.cellBest {
+  outline: 2px solid var(--green) !important;
+  outline-offset: -2px;
+  color: var(--green) !important;
+  font-weight: 800 !important;
+}
+
+.footer {
+  padding: 8px 20px 14px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+}
